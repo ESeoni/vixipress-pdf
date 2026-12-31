@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 PDF Squeezer contributors
-"""PDF Squeezer: shrink image-heavy PDFs below an upload limit, locally.
+# Copyright (C) 2026 VixiPress contributors
+"""VixiPress PDF: shrink image-heavy PDFs below an upload limit, locally.
 
 The compressor renders each page as a JPEG and rebuilds the PDF. That makes
 it effective for scanned documents, transcripts, leases, and other PDFs whose
@@ -244,7 +244,7 @@ def launch_gui() -> None:
         DND_FILES = None
         drag_and_drop = False
 
-    root.title("PDF Squeezer")
+    root.title("VixiPress PDF")
     root.minsize(640, 520)
 
     input_var = tk.StringVar()
@@ -265,7 +265,7 @@ def launch_gui() -> None:
     main.pack(fill="both", expand=True)
     main.columnconfigure(1, weight=1)
 
-    title = ttk.Label(main, text="PDF Squeezer", font=("TkDefaultFont", 20, "bold"))
+    title = ttk.Label(main, text="VixiPress PDF", font=("TkDefaultFont", 20, "bold"))
     title.grid(row=0, column=0, columnspan=3, sticky="w", pady=(0, 4))
 
     subtitle = ttk.Label(

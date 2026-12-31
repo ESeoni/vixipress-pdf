@@ -27,20 +27,20 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Build portable executable
-        run: python -m PyInstaller --noconfirm --clean pdf-squeezer.spec
+        run: python -m PyInstaller --noconfirm --clean vixipress-pdf.spec
 
       - name: Package release files
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path release | Out-Null
-          Copy-Item "dist\PDF Squeezer" "release\PDF Squeezer" -Recurse
-          Copy-Item "LICENSE" "release\PDF Squeezer\LICENSE"
-          Copy-Item "THIRD_PARTY_NOTICES.md" "release\PDF Squeezer\THIRD_PARTY_NOTICES.md"
-          Copy-Item "README.md" "release\PDF Squeezer\README.md"
-          Compress-Archive -Path "release\PDF Squeezer" -DestinationPath "release\PDF-Squeezer-Windows.zip" -Force
+          Copy-Item "dist\VixiPress PDF" "release\VixiPress PDF" -Recurse
+          Copy-Item "LICENSE" "release\VixiPress PDF\LICENSE"
+          Copy-Item "THIRD_PARTY_NOTICES.md" "release\VixiPress PDF\THIRD_PARTY_NOTICES.md"
+          Copy-Item "README.md" "release\VixiPress PDF\README.md"
+          Compress-Archive -Path "release\VixiPress PDF" -DestinationPath "release\VixiPress-PDF-Windows.zip" -Force
           $version = if ($env:GITHUB_REF_NAME -match '^v') { $env:GITHUB_REF_NAME } else { "dev" }
-          git archive --format=zip --prefix="pdf-squeezer-$version/" --output="release\PDF-Squeezer-Source.zip" HEAD
-          $checksumLines = foreach ($file in @("PDF-Squeezer-Windows.zip", "PDF-Squeezer-Source.zip")) {
+          git archive --format=zip --prefix="vixipress-pdf-$version/" --output="release\VixiPress-PDF-Source.zip" HEAD
+          $checksumLines = foreach ($file in @("VixiPress-PDF-Windows.zip", "VixiPress-PDF-Source.zip")) {
             $hash = (Get-FileHash "release\$file" -Algorithm SHA256).Hash.ToLower()
             "$hash  $file"
           }
@@ -49,10 +49,10 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: PDF-Squeezer-Windows
+          name: VixiPress-PDF-Windows
           path: |
-            release/PDF-Squeezer-Windows.zip
-            release/PDF-Squeezer-Source.zip
+            release/VixiPress-PDF-Windows.zip
+            release/VixiPress-PDF-Source.zip
             release/SHA256SUMS.txt
 
       - name: Publish tagged release
@@ -62,8 +62,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create $env:GITHUB_REF_NAME `
-            "release\PDF-Squeezer-Windows.zip" `
-            "release\PDF-Squeezer-Source.zip" `
+            "release\VixiPress-PDF-Windows.zip" `
+            "release\VixiPress-PDF-Source.zip" `
             "release\SHA256SUMS.txt" `
-            --title "PDF Squeezer $env:GITHUB_REF_NAME" `
+            --title "VixiPress PDF $env:GITHUB_REF_NAME" `
             --generate-notes

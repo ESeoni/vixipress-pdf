@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""PyInstaller configuration for the portable PDF Squeezer executable."""
+"""PyInstaller configuration for the portable VixiPress PDF executable."""
 
 from pathlib import Path
 
@@ -7,7 +7,7 @@ from pathlib import Path
 project_root = Path(SPECPATH)
 
 a = Analysis(
-    [str(project_root / "pdf_squeezer.py")],
+    [str(project_root / "vixipress_pdf.py")],
     pathex=[str(project_root)],
     binaries=[],
     datas=[
@@ -29,7 +29,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name="PDF Squeezer",
+    name="VixiPress PDF",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -40,7 +40,7 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=str(project_root / "assets" / "pdf-squeezer.ico"),
+    icon=str(project_root / "assets" / "vixipress-pdf.ico"),
 )
 
 # One-folder mode starts much faster than one-file mode because PyInstaller
@@ -53,5 +53,5 @@ coll = COLLECT(
     strip=False,
     upx=False,
     upx_exclude=[],
-    name="PDF Squeezer",
+    name="VixiPress PDF",
 )

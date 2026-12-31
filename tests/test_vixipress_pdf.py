@@ -6,14 +6,14 @@ from pathlib import Path
 
 import pymupdf as fitz
 
-from pdf_squeezer import compress_pdf
+from vixipress_pdf import compress_pdf
 
 
 class CompressPdfTests(unittest.TestCase):
     def make_pdf(self, path: Path) -> None:
         document = fitz.open()
         page = document.new_page(width=612, height=792)
-        page.insert_text((72, 72), "PDF Squeezer test document", fontsize=18)
+        page.insert_text((72, 72), "VixiPress PDF test document", fontsize=18)
         page.draw_rect(fitz.Rect(72, 110, 540, 500), color=(0, 0, 0), width=2)
         document.save(path)
         document.close()

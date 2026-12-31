@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pdf-squeezer"
+name = "vixipress-pdf"
 version = "0.0.1"
 description = "Shrink image-heavy PDFs below an upload limit, locally."
 readme = "README.md"
@@ -18,7 +18,7 @@ dependencies = [
 drag-and-drop = ["tkinterdnd2"]
 
 [project.scripts]
-pdf-squeezer = "pdf_squeezer:main"
+vixipress-pdf = "vixipress_pdf:main"
 
 [tool.setuptools]
-py-modules = ["pdf_squeezer"]
+py-modules = ["vixipress_pdf"]

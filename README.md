@@ -2,11 +2,9 @@
 
 Shrink an image-heavy PDF below an upload limit — **locally**, without sending private documents to an online compressor.
 
-VixiPress PDF was built for the familiar problem of a transcript, lease, scanned form, or other document being slightly too large for an application portal. Too many “free PDF compressor” sites ask people to upload sensitive files, then hide the result behind ads, accounts, watermarks, subscriptions, or worse. This does the job on your own computer.
+VixiPress PDF was built for the familiar problem of a transcript, lease, scanned form, or other document being slightly too large for an application portal. Too many “free PDF compressor” sites ask people to upload sensitive files, then hide the result behind ads, accounts, watermarks, subscriptions, or worse. This does the job on your own computer for free with no strings attached.
 
 It renders each page as a JPEG, progressively lowering resolution and JPEG quality until the rebuilt PDF fits under the target size or reaches the smallest built-in setting.
-
-VixiPress PDF is the first tool under the **VixiPress** name. It may remain a single focused utility, or it may grow into a small family of local, open-source document tools if contributors want to take it there. Either way, the rule stays the same: your documents stay on your computer.
 
 ## Features
 

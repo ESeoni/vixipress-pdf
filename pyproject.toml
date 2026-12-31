@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf-squeezer"
+version = "0.0.1"
+description = "Shrink image-heavy PDFs below an upload limit, locally."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "AGPL-3.0-only" }
+dependencies = [
+    "Pillow>=10.0",
+    "PyMuPDF>=1.24",
+]
+
+[project.optional-dependencies]
+drag-and-drop = ["tkinterdnd2"]
+
+[project.scripts]
+pdf-squeezer = "pdf_squeezer:main"
+
+[tool.setuptools]
+py-modules = ["pdf_squeezer"]
